@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols priced from live comps</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols that record no token yet, priced from the ones that already trade.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Board summary"></section>
+
+<section class="model" id="model" aria-label="Value model"></section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="Protocol, category or chain…" autocomplete="off">
+  </label>
+  <label>Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label>Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Implied value (rank)</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day TVL growth</option>
+      <option value="multiple">Implied multiple</option>
+      <option value="cost">Cheapest farm plan</option>
+    </select>
+  </label>
+  <label class="toggle">
+    <input id="watch" type="checkbox"> Watchlist only
+  </label>
+  <div class="count" id="count" role="status"></div>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th>
+          <th class="num">TVL</th><th class="num">7d</th>
+          <th class="num">Implied value</th><th class="num">×TVL</th><th class="num">Farm</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches that filter. Clear the search or pick another category.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="live" aria-label="Live-token comparables">
+  <h2>Already trading — the comparable set, kept off the board</h2>
+  <p class="note">These protocols have a token and a market cap. They are not ranked; they are the evidence the curve is fitted on.</p>
+  <div class="livegrid" id="live"></div>
+</section>
+
+<footer>
+  <p id="method"></p>
+  <p>Implied value is this board's own claim about what a launch could be worth if the snapshot record stayed as it is.
+  It is not a prediction that a token will be issued, and “records no token” means DefiLlama's record carries none — not proof that none exists.
+  Farm plans cost real capital and gas; a position can lose money even if a token never comes.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
