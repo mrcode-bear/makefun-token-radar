@@ -15,7 +15,20 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MODEL_VERSION, boardIssue, buildBoard, fitComps, liveRows, parseSnapshot } from './lib/model.ts';
+import {
+  AIRDROP_POOL_SHARE,
+  LAUNCH_PROB_EARLY,
+  LAUNCH_PROB_WATCHLIST,
+  MODEL_VERSION,
+  auditSnapshot,
+  boardIssue,
+  buildBoard,
+  categoryStats,
+  compPoints,
+  fitComps,
+  liveRows,
+  parseSnapshot,
+} from './lib/model.ts';
 import { buildDossier } from './vendor/makefun-board.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -57,6 +70,14 @@ const radar = {
   board_size: rows.length,
   early_size: rows.filter((r) => !r.watchlist).length,
   protocols_total: snapshot.protocols.length,
+  assumptions: {
+    airdrop_pool_share: AIRDROP_POOL_SHARE,
+    launch_prob_watchlist: LAUNCH_PROB_WATCHLIST,
+    launch_prob_early: LAUNCH_PROB_EARLY,
+  },
+  audit: auditSnapshot(snapshot, rows),
+  categories: categoryStats(snapshot, fit, rows),
+  comps: compPoints(snapshot, fit),
   rows,
   live,
 };
