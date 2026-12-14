@@ -12,7 +12,7 @@
     <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
     <div>
       <h1>Token Launch Radar</h1>
-      <p class="sub">Protocols that record no token yet, priced from the ones that already trade.</p>
+      <p class="sub">Protocols that record no token yet, priced from the ones that already trade — with the uncertainty and the farm maths shown.</p>
     </div>
   </div>
   <div class="asof" id="asof"></div>
@@ -21,6 +21,24 @@
 <section class="stats" id="stats" aria-label="Board summary"></section>
 
 <section class="model" id="model" aria-label="Value model"></section>
+
+<section class="charts" aria-label="Evidence charts">
+  <div class="chartcard wide">
+    <h2>The comps curve, and where the board sits on it</h2>
+    <p class="note">Each dot is a live-token protocol (TVL vs market cap, log–log). The line is the fitted curve; diamonds are the board's top 12 at their implied value. Big TVL does not mean a big launch: the slope is well under 1, so the market pays less per TVL dollar as protocols grow.</p>
+    <div id="scatter"></div>
+  </div>
+  <div class="chartcard">
+    <h2>Top 10 implied values, with bear–bull bands</h2>
+    <p class="note">Bands are ±½ residual standard deviation of the fit — the honest width of this estimate.</p>
+    <div id="topbars"></div>
+  </div>
+  <div class="chartcard">
+    <h2>What the market pays by category</h2>
+    <p class="note">Median market-cap/TVL of live comps per category. Categories with no live comp get no offset — the board says so instead of inventing one.</p>
+    <div id="catbars"></div>
+  </div>
+</section>
 
 <section class="controls" aria-label="Filter and sort the board">
   <label class="search">Search
@@ -35,6 +53,8 @@
   <label>Sort by
     <select id="sort">
       <option value="rank">Implied value (rank)</option>
+      <option value="score">Opportunity score</option>
+      <option value="ev">Farm EV per $100</option>
       <option value="tvl">TVL</option>
       <option value="growth">7-day TVL growth</option>
       <option value="multiple">Implied multiple</option>
@@ -54,7 +74,8 @@
         <tr>
           <th class="num">#</th><th>Protocol</th><th>Category</th>
           <th class="num">TVL</th><th class="num">7d</th>
-          <th class="num">Implied value</th><th class="num">×TVL</th><th class="num">Farm</th>
+          <th class="num">Implied value</th><th class="num">×TVL</th>
+          <th class="num">Score</th><th class="num">Farm EV/$100</th><th class="num">Farm</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -64,6 +85,12 @@
 
   <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
 </main>
+
+<section class="audit" aria-label="Exclusion audit">
+  <h2>How 758 tracked protocols become this board</h2>
+  <p class="note">Wrapped, staked, bridged and exchange products of tokens that already trade are kept off the early board — farming them farms someone else's token. Watchlist protocols stay on the board in full, flagged where their TVL is double-counted.</p>
+  <div id="audit"></div>
+</section>
 
 <section class="live" aria-label="Live-token comparables">
   <h2>Already trading — the comparable set, kept off the board</h2>
@@ -75,7 +102,8 @@
   <p id="method"></p>
   <p>Implied value is this board's own claim about what a launch could be worth if the snapshot record stayed as it is.
   It is not a prediction that a token will be issued, and “records no token” means DefiLlama's record carries none — not proof that none exists.
-  Farm plans cost real capital and gas; a position can lose money even if a token never comes.</p>
+  Farm plans cost real capital and gas; a position can lose money even if a token never comes. Farm EV is a conservative
+  pro-rata floor under the stated assumptions, not a promise: points multipliers can pay more, and most pre-token protocols never launch.</p>
 </footer>
 
 <script src="../data.js"></script>
